@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title> برطمان العسل🍯 </title>
+    <style>
+        :root {
+            --bg: linear-gradient(45deg, #e5fdff 0%, #f2dffe 99%, #fecfef 100%);
+            --text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            overflow: hidden; font-family: 'Cairo', 'Segoe UI', sans-serif;
+            background: var(--bg); user-select: none;
+        }
+
+        /* جمل الخلفية الطائرة */
+        .bg-text {
+            position: absolute; white-space: nowrap; pointer-events: none;
+            z-index: 1; font-weight: 900; opacity: 0.3;
+            animation: floatHorizontally linear infinite;
+        }
+
+        @keyframes floatHorizontally {
+            from { transform: translateX(120vw); }
+            to { transform: translateX(-120%); }
+        }
+
+        .container {
+            position: relative; z-index: 10;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            height: 100vh; text-align: center;
+            padding: 20px;
+        }
+
+        .title {
+            color: #a85d23; font-size: 2.5rem; margin-bottom: 10px;
+            text-shadow: var(--text-shadow); animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* البرطمان الجبار */
+        .jar-box { cursor: pointer; position: relative; }
+        .jar-emoji {
+            font-size: 150px; display: inline-block;
+            filter: drop-shadow(0 15px 15px rgba(0,0,0,0.2));
+            transition: transform 0.2s;
+        }
+
+        .jar-box:hover .jar-emoji { transform: scale(1.1) rotate(5deg); }
+        .jar-box:active .jar-emoji { animation: shake 0.4s ease-in-out; }
+
+        @keyframes shake {
+            0% { transform: scale(1.3) rotate(0); }
+            25% { transform: rotate(-20deg); }
+            75% { transform: rotate(20deg); }
+            100% { transform: scale(1) rotate(0); }
+        }
+
+        /* الكارت */
+        .message-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            padding: 30px; border-radius: 35px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+            width: 90%; max-width: 500px;
+            margin-top: 25px; display: none;
+            border: 4px solid #fff;
+            animation: slideIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(100px) scale(0.8); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .main-msg { font-size: 1.5rem; color: #2d3436; font-weight: bold; margin-bottom: 15px; }
+        .sub-msg { font-size: 1.1rem; color: #063a4d; line-height: 1.6; border-top: 2px dotted #fab1a0; padding-top: 15px; }
+
+        /* جزيئات اللمس */
+        .burst {
+            position: absolute; pointer-events: none;
+            z-index: 1000; animation: explode 1s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% { transform: translate(0,0); opacity: 1; }
+            100% { transform: translate(var(--dx), var(--dy)) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body onclick="spawnBurst(event)">
+
+    <div id="sky-layer"></div>
+
+    <div class="container">
+        <h1 class="title">دوس على برطمان العسل يا عسل 🍯</h1>
+        <div class="jar-box" onclick="openMagicJar(event)">
+            <div class="jar-emoji">🍯</div>
+        </div>
+
+        <div id="magic-card" class="message-card">
+            <div id="m-main" class="main-msg"></div>
+            <div id="m-sub" class="sub-msg"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. مصفوفة الجمل الطائرة (زودتها لك جداً) ---
+        const flyWords = [
+            "You are King", "أشطر كتكوت", "إنت بطل", "Stay Strong", "عسل يا ناس", "Smile 🌸",
+            "إنت قدها", "Never Give Up", "جميل القلب", "Love Yourself", "روحي فيك", "Best One",
+            "يا سكر", "Keep Going", "فخورة بيك", "Dream Big", "إنت السعادة", "Shine ✨", "يا قمر"
+        ];
+
+        function initSky() {
+            const layer = document.getElementById('sky-layer');
+            const colors = ['#ffffff', '#ff781f', '#ff4d6d', '#7209b7', '#4895ef'];
+            for(let i=0; i<40; i++) {
+                const el = document.createElement('div');
+                el.className = 'bg-text';
+                el.innerText = flyWords[i % flyWords.length];
+                el.style.color = colors[Math.floor(Math.random()*colors.length)];
+                el.style.top = Math.random() * 100 + 'vh';
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                el.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                el.style.animationDelay = -(Math.random() * 20) + 's';
+                layer.appendChild(el);
+            }
+        }
+        initSky();
+
+        // --- 2. الداتا الضخمة (الموسوعة) ---
+        const data = [
+            // قسم القرآن والروحانيات
+            { m: "«إِنَّ مَعَ الْعُسْرِ يُسْرًا»", s: "ربنا بيبعتلك الرسالة دي دلوقتي عشان يقولك إن الضيق ده نهايته فرج عظيم جداً." },
+            { m: "«وَاللَّهُ يَعْلَمُ وَأَنْتُمْ لَا تَعْلَمُونَ»", s: "ممكن الحاجة اللي زعلان عليها النهاردة تكون هي أكبر خير ليك بكرة، سيبها لربنا." },
+            { m: "«نَبِّئْ عِبَادِي أَنِّي أَنَا الْغَفُورُ الرَّحِيمُ»", s: "ربنا بيحبك ومستني منك ترجع وتفضفضله، هو الوحيد اللي حاسس بيك." },
+            { m: "«أَلَيْسَ اللَّهُ بِكَافٍ عَبْدَهُ»", s: "لو الدنيا كلها سابتك، ربنا كفاية عليك. اطمن ونام مرتاح." },
+            { m: "«وَمَا ذَلِكَ عَلَى اللَّهِ بِعَزِيزٍ»", s: "حلمك اللي شايفه مستحيل؟ عند ربنا هو بسيط جداً وهيرزقك بيه." },
+            
+            // قسم القصص والحكم
+            { m: "قصة النملة والريح", s: "الريح حاولت توقع النملة 100 مرة، وفي المرة 101 النملة وصلت. العبرة: مفيش حاجة اسمها فشل، في حاجة اسمها استمرار." },
+            { m: "حكاية بائع الفرح", s: "كان في راجل بيمسح دموع الناس بكلمة، ولما كبر لقى الناس كلها بتدعيله. كن أنت بائع الفرح!" },
+            { m: "حكمة الصخرة والماء", s: "الميه مش بتكسر الصخرة بقوتها، لكن باستمرارها. خليك مستمر في سعيك وهتوصل." },
+            { m: "قصة المصباح", s: "المصباح مش بينور غير لما يتحرق الزيت اللي جواه، إنت كمان مجهودك وتعبك هو اللي هينورك في الآخر." },
+            
+            // قسم الدلع واللطافة
+            { m: "يا أشطر وأجمل وألطف كتكوت 🐥", s: "العالم ده بيبقى أحلى بكتير لما بتضحك، فـ من فضلك اضحك." },
+            { m: "إنت سكر زيادة في يوم مر 🍯", s: "شكراً إنك شخص لطيف وشكراً على طاقتك الحلوة اللي بتوزعها." },
+            { m: "يا بخت المراية اللي بتشوفك الصبح!", s: "إنت جميل شكلاً وموضوعاً، متخليش حد يقنعك بغير كدة." },
+            { m: "قلبك ده يستاهل يتشال في برطمان عسل", s: "لأن مفيش في رقتك ولا في جمال روحك في الدنيا دي كلها." },
+            
+            // قسم التحفيز (English & Arabic)
+            { m: "You are the Architect of your life", s: "ابني حياتك بالشكل اللي تحبه، ومتسمحش لحد يمسك القلم مكانك." },
+            { m: "إنت مشروع بطل لسه بيتبني", s: "كل وجع وكل لحظة صعبة هي اللي بتصنع منك نسخة أقوى وأعظم." },
+            { m: "Don't stop when you're tired", s: "Stop when you are DONE. إنت وحش وهتوصل لكل اللي بتتمناه." },
+            { m: "النجاح بيحبك بس مستني خطوة", s: "قوم ابدأ النهاردة، بكرة ده بتاع الناس اللي بتأجل أحلامها." },
+            { m: "Believe in the magic inside you", s: "جواك قوة تقدر تحرك جبال، بس إنت آمن بنفسك شوية." },
+            
+            // رسايل عشوائية سريعة
+            { m: "هانت يا بطل، هانت وربنا هيجبرك", s: "مجهودك متقدر، وتعبك مش ضايع، والنتيجة هتكون مبهرة." },
+            { m: "إنت النور اللي في آخر النفق 🕯️", s: "خليك دايماً مصدر تفاؤل لنفسك وللي حواليك." },
+            { m: "صباحك ومساك فل يا عسل", s: "يومك سعيد ومليان مفاجآت حلوة زيك." }
+        ];
+
+        function openMagicJar(e) {
+            e.stopPropagation();
+            const card = document.getElementById('magic-card');
+            const main = document.getElementById('m-main');
+            const sub = document.getElementById('m-sub');
+
+            // اختيار رسالة عشوائية
+            const pick = data[Math.floor(Math.random() * data.length)];
+            
+            card.style.display = 'block';
+            main.innerText = pick.m;
+            sub.innerText = pick.s;
+
+            spawnBurst(e);
+        }
+
+        function spawnBurst(e) {
+            const icons = ['✨', '💖', '🍯', '🐝', '🌸', '🌈', '⭐', '🔥', '🍬'];
+            for(let i=0; i<15; i++) {
+                const b = document.createElement('div');
+                b.className = 'burst';
+                b.innerText = icons[Math.floor(Math.random()*icons.length)];
+                b.style.left = e.clientX + 'px';
+                b.style.top = e.clientY + 'px';
+                b.style.fontSize = (Math.random()*20 + 20) + 'px';
+                
+                const dx = (Math.random() - 0.5) * 500 + 'px';
+                const dy = (Math.random() - 0.5) * 500 + 'px';
+                b.style.setProperty('--dx', dx);
+                b.style.setProperty('--dy', dy);
+
+                document.body.appendChild(b);
+                setTimeout(() => b.remove(), 1000);
+            }
+        }
+    </script>
+</body>
+</html>
